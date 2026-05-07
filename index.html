@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendanceAlert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- HERO / UPLOAD SECTION -->
+    <section id="landing">
+      <div class="noise"></div>
+      <header>
+        <div class="logo">📋 AttendanceAlert</div>
+        <span class="tagline">for students, by students</span>
+      </header>
+
+      <div class="hero-content">
+        <h1>Know <em>before</em><br>it's too late.</h1>
+        <p class="sub">Upload your class attendance CSV and instantly see who's at risk of shortage — no login, no server, just results.</p>
+
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-inner">
+            <div class="upload-icon">⬆</div>
+            <p class="upload-label">Drop your CSV here or <span>browse</span></p>
+            <p class="upload-hint">Expected columns: student_id, name, subject, total_classes, attended</p>
+            <input type="file" id="fileInput" accept=".csv" />
+          </div>
+        </div>
+
+        <div class="threshold-row">
+          <label>Minimum attendance threshold:</label>
+          <div class="threshold-control">
+            <button id="threshDown">−</button>
+            <span id="threshValue">75</span><span>%</span>
+            <button id="threshUp">+</button>
+          </div>
+        </div>
+
+        <button class="sample-btn" id="loadSample">↓ Load sample data instead</button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD (hidden until data loaded) -->
+    <section id="dashboard" class="hidden">
+      <div class="dash-header">
+        <div class="dash-title">
+          <span class="back-btn" id="backBtn">← Back</span>
+          <h2>📋 AttendanceAlert Dashboard</h2>
+        </div>
+        <button class="export-btn" id="exportBtn">↓ Export CSV</button>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="cards-row" id="summaryCards"></div>
+
+      <!-- CHARTS ROW -->
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Attendance Distribution</h3>
+          <canvas id="distChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Subject-wise Avg Attendance</h3>
+          <canvas id="subjectChart"></canvas>
+        </div>
+      </div>
+
+      <!-- FILTER + TABLE -->
+      <div class="table-section">
+        <div class="table-controls">
+          <h3>Student Records</h3>
+          <div class="filters">
+            <select id="statusFilter">
+              <option value="all">All Students</option>
+              <option value="danger">🔴 Critical (&lt;60%)</option>
+              <option value="warning">🟡 Warning (&lt;75%)</option>
+              <option value="safe">🟢 Safe</option>
+            </select>
+            <select id="subjectFilter"><option value="all">All Subjects</option></select>
+            <input type="text" id="searchInput" placeholder="Search name or ID..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="studentTable">
+            <thead>
+              <tr>
+                <th>Roll</th>
+                <th>Student</th>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Attended</th>
+                <th>Total</th>
+                <th>%</th>
+                <th>Classes Needed</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DRILL DOWN -->
+      <div class="drilldown hidden" id="drilldown">
+        <div class="drill-header">
+          <h3 id="drillName">Student Detail</h3>
+          <span class="close-drill" id="closeDrill">✕</span>
+        </div>
+        <div id="drillContent"></div>
+      </div>
+    </section>
+
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

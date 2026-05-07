@@ -1,0 +1,25 @@
+student_id,name,subject,total_classes,attended,roll_no
+S001,Arjun Sharma,Mathematics,60,54,1
+S002,Priya Das,Mathematics,60,42,2
+S003,Rahul Verma,Mathematics,60,30,3
+S004,Sneha Nair,Mathematics,60,57,4
+S005,Amit Roy,Mathematics,60,20,5
+S006,Deepika Singh,Mathematics,60,48,6
+S007,Rohan Gupta,Mathematics,60,36,7
+S008,Ananya Bose,Mathematics,60,60,8
+S001,Arjun Sharma,Physics,50,45,1
+S002,Priya Das,Physics,50,38,2
+S003,Rahul Verma,Physics,50,25,3
+S004,Sneha Nair,Physics,50,47,4
+S005,Amit Roy,Physics,50,18,5
+S006,Deepika Singh,Physics,50,40,6
+S007,Rohan Gupta,Physics,50,30,7
+S008,Ananya Bose,Physics,50,50,8
+S001,Arjun Sharma,Chemistry,55,49,1
+S002,Priya Das,Chemistry,55,33,2
+S003,Rahul Verma,Chemistry,55,28,3
+S004,Sneha Nair,Chemistry,55,52,4
+S005,Amit Roy,Chemistry,55,15,5
+S006,Deepika Singh,Chemistry,55,44,6
+S007,Rohan Gupta,Chemistry,55,32,7
+S008,Ananya Bose,Chemistry,55,55,8
